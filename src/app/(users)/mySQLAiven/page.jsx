@@ -3,14 +3,29 @@ import UserAiven from '@/models/mySQL_Model/mySQLModel';
 import UserForm from './UserForm';
 
 export default async function Page() {
-    // Adding { alter: true } forces Aiven to add the missing createdAt column!
-    await sequelizeAiven.sync({ alter: true });
-    
-    // Fetch and format records for React
-    const rawUsers = await UserAiven.findAll({
-        order: [['createdAt', 'DESC']]
-    });
-    const users = rawUsers.map(user => user.get({ plain: true }));
+    let users = [];
+
+    try {
+        // Only attempt sync if the connection is actually alive
+        await sequelizeAiven.authenticate();
+        await sequelizeAiven.sync({ alter: true });
+
+        // Fetch and format records for React
+        const rawUsers = await UserAiven.findAll({
+            order: [['createdAt', 'DESC']]
+        });
+        users = rawUsers.map(user => user.get({ plain: true }));
+    } catch (err) {
+        console.error("Database Connection Failed:", err.message);
+        return (
+            <div className="p-10 flex flex-col items-center justify-center min-h-screen bg-stone-50 text-center">
+                <div className="bg-red-50 border border-red-200 text-red-700 px-6 py-4 rounded-xl shadow-sm">
+                    <h2 className="font-bold text-lg mb-1">Database Connection Error</h2>
+                    <p className="text-sm">Please check if your Aiven service has finished rebuilding.</p>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <main className="p-8 bg-stone-50 min-h-screen">
