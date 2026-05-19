@@ -37,7 +37,7 @@ export default function HomePage() {
       
       {/* Decorative Background Element */}
       <div className="absolute inset-0 z-0 opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(#4b3621 1px, transparent 1px)', backgroundSize: '32px 32px' }}></div>
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-gradient-to-b from-stone-200/40 to-transparent blur-3xl -z-10"></div>
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-125 bg-linear-to-b from-stone-200/40 to-transparent blur-3xl -z-10"></div>
 
       <div className="max-w-6xl w-full z-10">
         {/* Header Section */}
@@ -59,10 +59,10 @@ export default function HomePage() {
             <Link 
               key={service.title} 
               href={service.href}
-              className="group relative flex flex-col bg-white border border-stone-200 p-8 rounded-[2rem] shadow-sm hover:shadow-2xl hover:border-stone-800 transition-all duration-500 ease-out"
+              className="group relative flex flex-col bg-white border border-stone-200 p-8 rounded-4xl shadow-sm hover:shadow-2xl hover:border-stone-800 transition-all duration-500 ease-out"
             >
               {/* Gradient Corner Detail */}
-              <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${service.color} rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
+              <div className={`absolute top-0 right-0 w-32 h-32 bg-linear-to-br ${service.color} rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
 
               <div className={`inline-flex p-4 rounded-2xl mb-8 bg-stone-100 ${service.iconColor} group-hover:bg-stone-900 group-hover:text-white transition-colors duration-300 w-fit`}>
                 {service.icon}
@@ -72,7 +72,7 @@ export default function HomePage() {
                 {service.title}
               </h2>
               
-              <p className="text-stone-500 text-sm leading-relaxed mb-10 flex-grow">
+              <p className="text-stone-500 text-sm leading-relaxed mb-10 grow">
                 {service.description}
               </p>
 
