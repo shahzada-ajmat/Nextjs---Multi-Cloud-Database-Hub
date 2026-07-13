@@ -37,10 +37,10 @@ PORT=3000
 MONGODB_URI=mongodb+srv://<USER>:<ENCODED_PASSWORD>@cluster0.mongodb.net/myDBOnline
 
 # 2. AIVEN MYSQL CONNECTION POOL STRING
-MYSQL_URL=mysql://avnadmin:your_secure_aiven_password@mysql-1c925899-curiouscoder0001-482d.h.aivencloud.com:12345/defaultdb
+MYSQL_URL=mysql://avnadmin:your_secure_aiven_password@curiouscoder0001-482d.h.aivencloud.com:12345/defaultdb
 
 # 3. NEON POSTGRESQL SERVERLESS LINK
-POSTGRES_URL=postgres://avnadmin:your_secure_neon_password@ep-fancy-glitter-aouvon8a-pooler.c-2.ap-southeast-1.aws.neon.tech/myDBOn?sslmode=verify-full
+POSTGRES_URL=postgres://avnadmin:your_secure_neon_password@-aouvon8a-pooler.c-2.ap-southeast-1.aws.neon.tech/myDBOn?sslmode=verify-full
 
 
 
